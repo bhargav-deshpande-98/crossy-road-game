@@ -1,4 +1,4 @@
-import type { RowType, VehicleType } from './constants'
+import type { RowType } from './constants'
 
 export type Direction = 'up' | 'down' | 'left' | 'right'
 

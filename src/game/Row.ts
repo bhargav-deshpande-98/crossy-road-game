@@ -1,5 +1,5 @@
 import { COLORS, TILE_SIZE, VEHICLE_COLORS, VEHICLE_SIZES, ROW_TYPES } from './constants'
-import type { RowState, Obstacle, Item } from './types'
+import type { RowState, Obstacle } from './types'
 import type { RowType, VehicleType } from './constants'
 
 // ============================================
