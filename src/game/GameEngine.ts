@@ -4,6 +4,15 @@ import { createPlayer, drawPlayer } from './Player'
 import { createRow, updateRow, drawRow, getNextRowType } from './Row'
 import { createEagle, updateEagle, drawEagle } from './Eagle'
 
+// Flutter Bridge type definition
+declare global {
+  interface Window {
+    FlutterBridge?: {
+      postMessage: (message: string) => void
+    }
+  }
+}
+
 // ============================================
 // GAME INITIALIZATION
 // ============================================
@@ -293,6 +302,16 @@ function checkCollisions(
 function triggerGameOver(gameData: GameData, reason: DeathReason): GameData {
   const newHighScore = Math.max(gameData.score, gameData.highScore)
   localStorage.setItem('crossyHighScore', newHighScore.toString())
+
+  // Notify Flutter app about game end
+  if (window.FlutterBridge) {
+    window.FlutterBridge.postMessage(JSON.stringify({
+      event: 'gameEnd',
+      score: gameData.score,
+      highScore: newHighScore,
+      deathReason: reason
+    }))
+  }
 
   return {
     ...gameData,
