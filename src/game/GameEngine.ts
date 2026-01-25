@@ -45,6 +45,7 @@ export function initializeGame(width: number, height: number): GameData {
       endPos: { x: 0, y: 0 },
     },
     deathAnimation: null,
+    rowCounter: 30,  // Start after initial rows
   }
 }
 
@@ -159,11 +160,12 @@ export function updateGame(gameData: GameData, dt: number, width: number, height
   // Generate new rows as needed
   const topRowY = Math.min(...updatedRows.map((r) => r.y))
   if (topRowY > updatedData.cameraY - height) {
-    const newIndex = updatedRows.length
+    const newIndex = updatedData.rowCounter
     const newY = topRowY - TILE_SIZE
     const rowType = getNextRowType(newIndex)
     updatedRows.push(createRow(newY, rowType, newIndex, width))
     updatedRows.shift() // Remove oldest row
+    updatedData.rowCounter = newIndex + 1  // Increment counter for next row
   }
 
   updatedData.rows = updatedRows

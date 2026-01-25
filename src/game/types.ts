@@ -88,6 +88,7 @@ export interface GameData {
   eagle: EagleState | null
   hop: HopState
   deathAnimation: DeathAnimation | null
+  rowCounter: number
 }
 
 export interface TouchState {
